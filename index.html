@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Transformer Monitor</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="data/dashboard_data.js"></script>
+</head>
+<body>
+    <header>
+        <div class="title-group">
+            <h1>Transformer Stability Monitor</h1>
+            <p>Thermal Radiation & Energy Correlation Engine | Houston Hub</p>
+        </div>
+        <div id="mitigation-status">
+            <span class="badge badge-blue piezo-active">Piezoelectric Stabilization Active</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="stats-grid">
+            <div class="card">
+                <div class="stat-label">System Rating</div>
+                <div class="stat-value" id="stat-kva">1000 kVA</div>
+                <div class="badge badge-green">Operational</div>
+            </div>
+            <div class="card">
+                <div class="stat-label">Current Radiation</div>
+                <div class="stat-value" id="stat-rad">-- W</div>
+                <div class="stat-label">Max Threshold: <span id="stat-thresh">--</span> W</div>
+            </div>
+            <div class="card">
+                <div class="stat-label">Current Load</div>
+                <div class="stat-value" id="stat-load">-- kWh</div>
+                <div class="stat-label" id="stat-load-trend">Trend: Stable</div>
+            </div>
+            <div class="card">
+                <div class="stat-label">Surface Temperature</div>
+                <div class="stat-value" id="stat-temp">-- °C</div>
+                <div id="temp-alert" class="badge">Normal</div>
+            </div>
+        </div>
+
+        <div class="charts-grid">
+            <div class="card chart-card">
+                <div class="stat-label">Energy vs Thermal Radiation (Last 7 Days)</div>
+                <canvas id="loadRadChart"></canvas>
+            </div>
+            <div class="card chart-card">
+                <div class="stat-label">Ambient vs Surface Temperature (Trend)</div>
+                <canvas id="tempTrendChart"></canvas>
+            </div>
+            <div class="card chart-card">
+                <div class="stat-label">Piezoelectric Mitigation Voltage</div>
+                <canvas id="piezoChart"></canvas>
+            </div>
+            <div class="card chart-card">
+                <div class="stat-label">Long-term Radiation Averages</div>
+                <canvas id="historyChart"></canvas>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
